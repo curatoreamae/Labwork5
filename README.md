@@ -1,85 +1,88 @@
 https://colab.research.google.com/drive/11alX0eulztRIb4920eSL_BIUELN8g4Vb?usp=sharing
 
-A. Model Performance
+ A. Model Performance
 
 1. Which pre-trained model achieved the highest accuracy? Why?
 
-The model that achieved the highest accuracy was usually MobileNetV2 or ResNet50 (depends on your result). 
-This is because these models are pre-trained on ImageNet and are effective at extracting deep visual features while being optimized for transfer learning.
+The MobileNetV2 model achieved the highest accuracy (66%) because it is a lightweight architecture optimized for transfer learning. 
+It efficiently extracts relevant image features while avoiding overfitting on smaller datasets.
 
 2. Which model had the lowest performance? What could be the reason?
-The lowest performing model is often VGG16 or InceptionV3. This may be due to overfitting, heavier architecture, or less compatibility with the dataset used.
+
+ResNet50 had the lowest performance (13%). This may be due to improper fine-tuning, over-complex architecture for the dataset, or insufficient adaptation of feature layers, causing the model to fail in learning meaningful patterns.
 
 3. How did loss values compare across models?
-Models with higher accuracy generally had lower loss values. Poor-performing models showed higher validation loss, indicating difficulty in generalizing to unseen data.
+
+MobileNetV2 showed lower loss values, indicating better learning and generalization. In contrast, ResNet50 had higher loss, meaning it struggled to correctly fit the dataset.
 
  B. Evaluation Metrics
 
 4. Why is accuracy not enough to evaluate a model?
-Accuracy alone can be misleading, especially in imbalanced datasets. It does not show how well the model performs on each class.
+
+Accuracy alone does not reflect class-wise performance. A model may have high accuracy but still fail on minority classes. 
+Other metrics like precision, recall, and F1-score provide a more balanced evaluation.
 
 5. Which model had the best F1-score? What does it indicate?
 
-The best F1-score belongs to the model that balanced both precision and recall (usually MobileNetV2). 
-It indicates that the model performs well in both correctly identifying positives and reducing false predictions.
+MobileNetV2 had the best F1-score (0.65 weighted average). This indicates a good balance between precision and recall, meaning it performs well in both correct identification and minimizing errors.
 
 6. How did Precision and Recall differ across models?
 
-Some models had higher precision but lower recall, meaning they were more conservative in predictions.
-Others had higher recall but lower precision, meaning they identified more positives but with more errors.
+MobileNetV2 showed balanced precision and recall across most classes, while ResNet50 showed extremely low values, indicating poor classification and failure to predict most categories.
 
  C. Confusion Matrix Analysis
 
 7. Which classes were frequently misclassified?
 
-Classes with similar visual features were often confused, especially those with overlapping patterns or colors.
+Classes with similar visual features or patterns were frequently misclassified, especially those with overlapping shapes or textures.
 
 8. What patterns did you observe in the confusion matrix?
 
-Most errors occurred between visually similar classes, showing that the model struggles with fine-grained differences.
+MobileNetV2 showed more correct diagonal predictions, while ResNet50 had scattered and incorrect predictions, indicating poor learning.
 
  D. ROC and AUC
 
 9. Which model had the highest AUC score?
 
-The model with the highest AUC is usually MobileNetV2 or ResNet50, depending on training results.
+MobileNetV2 is expected to have the highest AUC since it performed best in classification and class separation.
 
 10. What does AUC tell us about model performance?
 
-AUC measures how well the model distinguishes between classes. A higher AUC means better classification capability across thresholds.
+AUC measures how well the model can distinguish between different classes. A higher AUC means better classification capability across all thresholds.
 
  E. Explainability (Grad-CAM)
 
 11. What did Grad-CAM reveal about model decision-making?
 
-Grad-CAM showed which parts of the image influenced the model’s prediction by highlighting important regions.
+Grad-CAM showed which parts of the image influenced the model’s prediction, highlighting important visual regions used for classification.
 
 12. Did the model focus on relevant image regions?
 
-Yes, in well-performing models, the heatmaps focused on the object of interest rather than background noise.
+Yes, MobileNetV2 focused on relevant object areas, while weaker models may have focused on irrelevant background regions.
 
 13. Which model produced the most meaningful heatmaps?
-MobileNetV2 typically produced clearer and more focused heatmaps compared to deeper models.
 
-F. Model Comparison & Improvement
+MobileNetV2 produced the most meaningful and focused heatmaps, indicating better feature learning.
+
+ F. Model Comparison & Improvement
 
 14. Which model would you recommend for deployment? Why?
 
-MobileNetV2 is recommended because it provides a good balance of accuracy, speed, and efficiency, making it suitable for real-world applications.
+MobileNetV2 is recommended for deployment due to its higher accuracy, better F1-score, and efficient performance, making it suitable for real-world applications.
 
 15. How can you further improve your best-performing model?
 
-Performance can be improved through data augmentation, hyperparameter tuning, fine-tuning the base model, and increasing dataset diversity.
+The model can be improved through data augmentation, hyperparameter tuning, fine-tuning deeper layers, and increasing dataset diversity.
 
  G. Real-World Application
 
 16. How can your model be applied in real-world scenarios?
 
-It can be used in image classification systems such as medical diagnosis, object detection apps, or automated sorting systems.
+It can be applied in image classification systems such as medical imaging, object detection, automated sorting systems, and mobile recognition apps.
 
 17. What are the risks of deploying an inaccurate model?
 
-Inaccurate models can lead to wrong predictions, which may cause serious consequences in sensitive fields like healthcare or security.
+An inaccurate model may lead to wrong predictions, which can cause serious consequences especially in sensitive applications like healthcare or security systems.
 
 18. How can this system be integrated into a mobile/web app?
 
